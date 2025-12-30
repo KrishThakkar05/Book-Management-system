@@ -9,7 +9,6 @@ const authMiddleware = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-// Protect book routes with auth middleware
 router.post("/", authMiddleware, addBook);
 router.get("/", authMiddleware, getBooks);
 router.post("/:id/issue", authMiddleware, issueBook);

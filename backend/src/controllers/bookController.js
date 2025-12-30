@@ -1,6 +1,5 @@
 const Book = require("../models/Book");
 
-// POST /api/books - add a new book
 const addBook = async (req, res) => {
   try {
     const { title, author, isbn, totalCopies } = req.body;
@@ -24,7 +23,6 @@ const addBook = async (req, res) => {
       author,
       isbn,
       totalCopies: total,
-      // availableCopies will default to totalCopies in the model if not provided
       issuedCopies: 0,
     });
 
@@ -36,7 +34,6 @@ const addBook = async (req, res) => {
   }
 };
 
-// GET /api/books - get all books
 const getBooks = async (req, res) => {
   try {
     const books = await Book.find().sort({ createdAt: -1 });
@@ -47,7 +44,6 @@ const getBooks = async (req, res) => {
   }
 };
 
-// POST /api/books/:id/issue - issue a book (decrease availableCopies by 1)
 const issueBook = async (req, res) => {
   try {
     const { id } = req.params;
@@ -72,7 +68,6 @@ const issueBook = async (req, res) => {
   }
 };
 
-// POST /api/books/:id/return - return a book (increase availableCopies by 1)
 const returnBook = async (req, res) => {
   try {
     const { id } = req.params;
@@ -82,7 +77,6 @@ const returnBook = async (req, res) => {
       return res.status(404).json({ message: "Book not found" });
     }
 
-    // Simple rule: do not go above totalCopies
     if (book.availableCopies >= book.totalCopies) {
       return res.status(400).json({ message: "All copies are already in library" });
     }

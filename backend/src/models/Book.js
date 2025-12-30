@@ -39,7 +39,6 @@ const bookSchema = new mongoose.Schema(
   }
 );
 
-// Before saving, if availableCopies is not set, default it to totalCopies
 bookSchema.pre("validate", function () {
   if (this.availableCopies == null) {
     this.availableCopies = this.totalCopies;
